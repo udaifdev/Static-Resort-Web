@@ -7,8 +7,8 @@ export const resorts = [
         name: 'Unnathi Resort',
         slug: 'unnathi-resort',
         themeColor: 'bg-emerald-600',
-        logo: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
-        heroVideo: '/videos/unna.mp4',
+        logo: '/logos/unnathi.jpeg',
+        heroVideo: 'https://res.cloudinary.com/do17o5p4y/video/upload/v1767783134/unna_qb9w6i.mp4',
         heroPoster: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600&auto=format&fit=crop&q=80',
         description: 'Experience the serenity of nature at Unnathi Resort. Nestled in lush greenery, we offer a perfect escape for relaxation and rejuvenation.',
         amenities: [
@@ -21,36 +21,31 @@ export const resorts = [
             {
                 id: 1,
                 name: 'Deluxe Cottage',
-                image: 'https://indoasia-hotels.com/assets/img/Deluxe-Cottage.jpg',
-                price: '₹4,500 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767817075/d65a2afc-9bc2-41f9-8dde-c3b30332d3ba_k1khce.avif',
                 features: ['King Bed', 'Garden View', 'AC']
             },
             {
                 id: 2,
                 name: 'Family Suite',
-                image: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800&auto=format&fit=crop&q=60',
-                price: '₹7,500 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767814209/photo-blue-bell-luxury-homestay-coorg-guest-house-madikeri-17_blqdbf.jpg',
                 features: ['2 Queen Beds', 'Balcony', 'AC']
             },
             {
                 id: 3,
                 name: 'Premium Villa',
-                image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&auto=format&fit=crop&q=60',
-                price: '₹10,000 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767814207/photo-blue-bell-luxury-homestay-coorg-guest-house-madikeri-21_uvbbvr.jpg',
                 features: ['Private Garden', 'Jacuzzi', 'Kitchenette']
             },
             {
                 id: 4,
                 name: 'Standard Room',
-                image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&auto=format&fit=crop&q=60',
-                price: '₹3,200 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767814206/photo-blue-bell-luxury-homestay-coorg-guest-house-madikeri-29_ormrnq.jpg',
                 features: ['Queen Bed', 'Forest View', 'AC']
             },
             {
                 id: 5,
                 name: 'Luxury Suite',
-                image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&auto=format&fit=crop&q=60',
-                price: '₹9,500 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767814206/photo-blue-bell-luxury-homestay-coorg-guest-house-madikeri-22_vpjd8d.jpg',
                 features: ['King Bed', 'Private Balcony', 'Minibar']
             }
         ]
@@ -60,8 +55,8 @@ export const resorts = [
         name: 'Mountain View Resort',
         slug: 'mountain-view-resort',
         themeColor: 'bg-blue-600',
-        logo: 'https://images.unsplash.com/photo-1516214104703-d870798883c5?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
-        heroVideo: '/videos/mount.mp4',
+        logo: '/logos/mountain.jpeg',
+        heroVideo: 'https://res.cloudinary.com/do17o5p4y/video/upload/v1767783088/mount_cwh7ld.mp4',
         heroPoster: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&auto=format&fit=crop&q=80',
         description: 'Breathtaking views and luxury combine at Mountain View Resort. Wake up to the sight of misty peaks and enjoy world-class hospitality.',
         amenities: [
@@ -74,37 +69,50 @@ export const resorts = [
             {
                 id: 1,
                 name: 'Mountain View Suite',
-                image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&auto=format&fit=crop&q=60',
-                price: '₹6,000 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767787094/WhatsApp_Image_2026-01-06_at_3.31.42_PM_1_vgfeck.jpg',
                 features: ['King Bed', 'Mountain View', 'Jacuzzi']
             },
             {
                 id: 2,
                 name: 'Luxury Villa',
-                image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&auto=format&fit=crop&q=60',
-                price: '₹12,000 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767787099/WhatsApp_Image_2026-01-06_at_3.31.38_PM_gh5hmi.jpg',
                 features: ['3 Bedrooms', 'Private Pool', 'Butler Service']
             },
             {
                 id: 3,
-                name: 'Panoramic Suite',
-                image: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&auto=format&fit=crop&q=60',
-                price: '₹8,500 / Night',
+                name: 'Executive Room',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767787096/WhatsApp_Image_2026-01-06_at_3.31.40_PM_1_j3wobp.jpg',
                 features: ['270° View', 'Fireplace', 'Private Deck']
             },
             {
                 id: 4,
-                name: 'Executive Room',
-                image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&auto=format&fit=crop&q=60',
-                price: '₹5,200 / Night',
+                name: 'Panoramic Suite',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767787118/WhatsApp_Image_2026-01-06_at_3.31.40_PM_2_oekb7t.jpg',
                 features: ['King Bed', 'Work Desk', 'Coffee Maker']
             },
             {
                 id: 5,
                 name: 'Honeymoon Suite',
-                image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop&q=60',
-                price: '₹9,800 / Night',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767788256/WhatsApp_Image_2026-01-06_at_3.28.22_PM_tbfkdb.jpg',
                 features: ['Romantic Decor', 'Champagne', 'Couple Spa']
+            },
+            {
+                id: 6,
+                name: 'Honeymoon Suite',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767788574/unnamed_1_nrxian.webp',
+                features: ['Romantic Decor', 'Champagne', 'Couple Spa']
+            },
+            {
+                id: 7,
+                name: 'Honeymoon Suite',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767788575/2025-01-11_2_wugahz.webp',
+                features: ['Romantic Decor', 'Champagne', 'Couple Spa']
+            },
+            {
+                id: 7,
+                name: 'Balcony Suite',
+                image: 'https://res.cloudinary.com/do17o5p4y/image/upload/v1767788576/2024-10-18_1_nduue3.webp',
+                 features: ['Romantic Decor', 'Champagne', 'Couple Spa']
             }
         ]
     }

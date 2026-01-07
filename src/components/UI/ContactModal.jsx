@@ -44,7 +44,7 @@ const ContactModal = ({ isOpen, onClose, resort }) => {
                                 </div>
                                 <div>
                                     <p className="text-xs text-gray-500 font-semibold uppercase">Call Us</p>
-                                    <p className="text-lg font-bold text-gray-800">+91 98765 43210</p>
+                                    <p className="text-lg font-bold text-gray-800">+91 831 099 6730</p>
                                 </div>
                             </a>
 
@@ -57,7 +57,7 @@ const ContactModal = ({ isOpen, onClose, resort }) => {
                                 </div>
                                 <div>
                                     <p className="text-xs text-gray-500 font-semibold uppercase">Email Us</p>
-                                    <p className="text-lg font-semibold text-gray-800">book@{resort.slug}.com</p>
+                                    <p className="text-lg font-semibold text-gray-800">coorgluxuryresort@gmail.com</p>
                                 </div>
                             </a>
                         </div>

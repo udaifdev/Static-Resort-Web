@@ -16,7 +16,7 @@ const Landing = () => {
                 className="text-center mb-16 relative z-10"
             >
                 <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-800 to-gray-600 mb-4">
-                    Choose Your Paradise
+                    Choose Your Paradise In Coorg
                 </h1>
                 <p className="text-lg text-gray-500 max-w-2xl mx-auto">
                     Select a destination to begin your journey into luxury and nature.

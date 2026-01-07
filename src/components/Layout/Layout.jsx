@@ -90,18 +90,18 @@ const Layout = () => {
                             <ul className="space-y-4 text-sm">
                                 <li className="flex items-start gap-3">
                                     <MapPin className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                                    <span>Kodagu-Coorg, Karnataka, India<br />Pin: 685571252612</span>
+                                    <span>Kodagu-Coorg, Karnataka, India<br />Pin: 571201</span>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <Phone className="w-5 h-5 text-emerald-400 shrink-0" />
                                     <a href="tel:+919876543210" className="hover:text-white transition-colors">
-                                        +91 98765 43210
+                                        +91 831 099 6730
                                     </a>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <Mail className="w-5 h-5 text-emerald-400 shrink-0" />
-                                    <a href={`mailto:info@${resortSlug.replace('-', '')}resort.com`} className="hover:text-white transition-colors break-all">
-                                        info@{resortSlug.replace('-', '')}resort.com
+                                    <a href={`mailto:coorgluxuryresort@gmail.com`} className="hover:text-white transition-colors break-all">
+                                      coorgluxuryresort@gmail.com
                                     </a>
                                 </li>
                             </ul>

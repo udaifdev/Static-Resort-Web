@@ -54,13 +54,27 @@ const Header = ({ resort }) => {
                     }`}
             >
                 <div className="container mx-auto px-6 h-full flex items-center justify-between">
-                    {/* Logo */}
+                    {/* Logo - Improved visibility */}
                     <Link to={`/${resort.slug}`} className="relative z-50">
-                        <span
-                            className={`font-bold text-2xl tracking-tighter transition-colors duration-300 ${isScrolled || isMobileMenuOpen ? 'text-gray-900' : 'text-white'}`}
-                        >
-                            {resort.name.split(' ')[0]}
-                        </span>
+                        <div className="flex items-center gap-3">
+                            <div className="relative h-20 w-20">
+                                {/* White outline for logo when not scrolled */}
+                                {!isScrolled && !isMobileMenuOpen && (
+                                    <div className="absolute inset-[-4px] bg-white/20 backdrop-blur-sm rounded-full" />
+                                )}
+                                <img
+                                    src={resort.logo}
+                                    alt={resort.name}
+                                    className="h-full w-full object-contain relative z-10"
+                                    style={{
+                                        filter: !isScrolled && !isMobileMenuOpen 
+                                            ? 'drop-shadow(0 0 8px rgba(0,0,0,0.5)) brightness(1.2) contrast(1.2)' 
+                                            : 'none'
+                                    }}
+                                />
+                            </div>
+                            
+                        </div>
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -71,7 +85,7 @@ const Header = ({ resort }) => {
                                 to={link.path === '' ? `/${resort.slug}` : `/${resort.slug}/${link.path}`}
                                 className={`font-medium transition-all duration-300 ${isScrolled
                                     ? 'text-sm text-gray-700 hover:text-emerald-600'
-                                    : 'text-lg text-white/90 hover:text-white'
+                                    : 'text-lg text-white/95 hover:text-white drop-shadow-lg'
                                     } ${location.pathname === (link.path === '' ? `/${resort.slug}` : `/${resort.slug}/${link.path}`)
                                         ? 'underline underline-offset-4 decoration-2'
                                         : ''
@@ -83,8 +97,8 @@ const Header = ({ resort }) => {
                         <Link
                             to={`/${resort.slug}/contact`}
                             className={`px-5 py-2 rounded-full font-semibold transition-all duration-300 ${isScrolled
-                                ? 'text-white bg-emerald-600 hover:bg-emerald-700 text-sm'
-                                : 'text-emerald-900 bg-white hover:bg-gray-100 text-base'
+                                ? 'text-white bg-emerald-600 hover:bg-emerald-700 text-sm shadow-md'
+                                : 'text-emerald-900 bg-white/95 hover:bg-white shadow-lg backdrop-blur-sm text-base'
                                 }`}
                         >
                             Book Now
@@ -92,8 +106,8 @@ const Header = ({ resort }) => {
                         <button
                             onClick={handleSwitchResort}
                             className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ml-2 border ${isScrolled
-                                ? 'text-emerald-700 border-emerald-600 hover:bg-emerald-50 text-sm'
-                                : 'text-white border-white hover:bg-white/10 text-base'
+                                ? 'text-emerald-700 border-emerald-600 hover:bg-emerald-50 text-sm shadow-sm'
+                                : 'text-white border-white/80 hover:bg-white/20 backdrop-blur-sm text-base shadow-sm'
                                 }`}
                         >
                             Switch Resort
@@ -102,7 +116,7 @@ const Header = ({ resort }) => {
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        className={`md:hidden z-50 transition-colors ${isScrolled || isMobileMenuOpen ? 'text-gray-900' : 'text-white'}`}
+                        className={`md:hidden z-50 transition-colors ${isScrolled || isMobileMenuOpen ? 'text-gray-900' : 'text-white drop-shadow-lg'}`}
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle menu"
                     >
@@ -132,6 +146,7 @@ const Header = ({ resort }) => {
                             className="fixed top-20 left-0 right-0 bg-white z-40 md:hidden shadow-lg"
                         >
                             <nav className="flex flex-col py-6 px-6">
+                                                              
                                 {navLinks.map((link) => (
                                     <Link
                                         key={link.name}
@@ -147,14 +162,14 @@ const Header = ({ resort }) => {
                                 ))}
                                 <Link
                                     to={`/${resort.slug}/contact`}
-                                    className="mt-4 px-6 py-3 rounded-full font-semibold text-white bg-emerald-600 hover:bg-emerald-700 text-center transition-colors"
+                                    className="mt-4 px-6 py-3 rounded-full font-semibold text-white bg-emerald-600 hover:bg-emerald-700 text-center transition-colors shadow-md"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     Book Now
                                 </Link>
                                 <button
                                     onClick={handleSwitchResort}
-                                    className="mt-3 px-6 py-3 rounded-full font-medium text-emerald-700 border border-emerald-600 hover:bg-emerald-50 text-center transition-colors"
+                                    className="mt-3 px-6 py-3 rounded-full font-medium text-emerald-700 border border-emerald-600 hover:bg-emerald-50 text-center transition-colors shadow-sm"
                                 >
                                     Switch Resort
                                 </button>

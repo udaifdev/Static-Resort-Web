@@ -1,10 +1,67 @@
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Coffee, Wine, Salad, ChefHat, Clock, MapPin, Star, Users, Shield } from 'lucide-react';
 
 const Dining = () => {
     const { resort } = useOutletContext();
+    const videoRef = useRef(null);
+    const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+    const [videoError, setVideoError] = useState(false);
+
+    // Optimized Cloudinary URL for faster loading
+    const cloudinaryVideoUrl = "https://res.cloudinary.com/do17o5p4y/video/upload/q_auto:eco,f_auto,so_0.0/v1767783157/food_cs4mew.mp4";
+    const posterImageUrl = "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&auto=format&fit=crop&q=70";
+
+    // Start loading video immediately in background
+    useEffect(() => {
+        if (!videoRef.current) return;
+
+        const video = videoRef.current;
+
+        // Preload video in background
+        video.preload = 'metadata';
+        video.src = cloudinaryVideoUrl;
+
+        const handleCanPlay = () => {
+            setIsVideoLoaded(true);
+            // Auto-play with error handling
+            video.play().catch(e => {
+                console.log("Autoplay prevented:", e);
+                video.muted = true;
+                video.play().catch(console.error);
+            });
+        };
+
+        const handleLoadedData = () => {
+            // Video data loaded, start preloading more
+            video.preload = 'auto';
+        };
+
+        const handleError = () => {
+            console.error("Video failed to load");
+            setVideoError(true);
+        };
+
+        // Set timeout to show video even if loading takes too long
+        const loadTimeout = setTimeout(() => {
+            if (!isVideoLoaded && !videoError) {
+                console.log("Video loading timeout, showing anyway");
+                setIsVideoLoaded(true);
+            }
+        }, 1500); // Max 1.5 second wait
+
+        video.addEventListener('loadeddata', handleLoadedData);
+        video.addEventListener('canplay', handleCanPlay, { once: true });
+        video.addEventListener('error', handleError, { once: true });
+
+        return () => {
+            clearTimeout(loadTimeout);
+            video.removeEventListener('loadeddata', handleLoadedData);
+            video.removeEventListener('canplay', handleCanPlay);
+            video.removeEventListener('error', handleError);
+        };
+    }, []);
 
     const restaurants = [
         {
@@ -85,24 +142,64 @@ const Dining = () => {
 
     return (
         <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <div className="relative h-96 overflow-hidden">
-                <video
-                    src="/videos/food.mp4"
-                    alt="Dining Banner"
-                    className="w-full h-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
+            {/* Hero Section with Premium Video Loading */}
+            <div className="relative h-[60vh] overflow-hidden">
+                {/* Layer 1: High-quality poster image (instantly visible) */}
+                <img
+                    src={posterImageUrl}
+                    alt="Dining Experiences Banner"
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded && !videoError ? 'opacity-0' : 'opacity-100'
+                        }`}
+                    loading="eager"
+                    decoding="sync"
                 />
+
+                {/* Layer 2: Video (loads in background, fades in when ready) */}
+                {!videoError && (
+                    <video
+                        ref={videoRef}
+                        muted
+                        loop
+                        playsInline
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'
+                            }`}
+                        style={{
+                            willChange: 'opacity',
+                            transform: 'translateZ(0)'
+                        }}
+                    />
+                )}
+
+                {/* Fallback message if video fails */}
+                {videoError && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/10">
+                        <p className="text-white/80 text-sm">Showing high-quality image instead</p>
+                    </div>
+                )}
+
+                {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
+
+                {/* Loading indicator (briefly shows while video loads) */}
+                {!isVideoLoaded && !videoError && (
+                    <div className="absolute bottom-6 right-6 z-10">
+                        <div className="bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                            <div className="flex items-center space-x-1">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>
+                                <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" style={{ animationDelay: '0.1s' }}></div>
+                                <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Title content */}
                 <div className="absolute inset-0 flex items-center">
                     <div className="container mx-auto px-6">
                         <motion.div
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
+                            transition={{ duration: 0.6 }}
                             className="max-w-2xl"
                         >
                             <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
@@ -116,7 +213,7 @@ const Dining = () => {
                 </div>
             </div>
 
-            {/* Introduction */}
+            {/* Rest of the component remains the same */}
             <div className="container mx-auto px-6 py-16">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -157,6 +254,7 @@ const Dining = () => {
                         </motion.div>
                     ))}
                 </div>
+
                 {/* Restaurants */}
                 <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Our Restaurants</h2>
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
